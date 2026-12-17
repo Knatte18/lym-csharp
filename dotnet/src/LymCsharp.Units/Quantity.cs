@@ -33,6 +33,9 @@ public sealed record LinearUnit(string Symbol, Dimension Dimension, double Facto
 /// <summary>A value paired with its unit.</summary>
 public readonly record struct Quantity(double Value, IUnit Unit)
 {
+    /// <summary>True when the value is zero, negative zero included, whatever the unit.</summary>
+    public bool IsZero => Value == 0.0;
+
     public Quantity ConvertTo(IUnit target)
     {
         if (target.Dimension != Unit.Dimension)

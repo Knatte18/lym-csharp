@@ -71,6 +71,15 @@ public class QuantityTests
         Assert.That(new Quantity(1.5, UnitCatalog.Bar).ToString(), Is.EqualTo("1.5 bar"));
     }
 
+    [TestCase(0.0, true)]
+    [TestCase(-0.0, true)]
+    [TestCase(1.5, false)]
+    [TestCase(-1e-12, false)]
+    public void IsZeroHoldsOnlyForAZeroValue(double value, bool expected)
+    {
+        Assert.That(new Quantity(value, UnitCatalog.Bar).IsZero, Is.EqualTo(expected));
+    }
+
     private static IEnumerable<TestCaseData> ParseCases()
     {
         yield return new TestCaseData("1.5 bar", new Quantity(1.5, UnitCatalog.Bar));
