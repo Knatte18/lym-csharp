@@ -36,6 +36,9 @@ public readonly record struct Quantity(double Value, IUnit Unit)
     /// <summary>True when the value is zero, negative zero included, whatever the unit.</summary>
     public bool IsZero => Value == 0.0;
 
+    /// <summary>True when the value is below zero, whatever the unit; false for zero and negative zero.</summary>
+    public bool IsNegative => Value < 0.0;
+
     public Quantity ConvertTo(IUnit target)
     {
         if (target.Dimension != Unit.Dimension)
