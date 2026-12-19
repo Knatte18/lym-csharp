@@ -80,6 +80,16 @@ public class QuantityTests
         Assert.That(new Quantity(value, UnitCatalog.Bar).IsZero, Is.EqualTo(expected));
     }
 
+    [TestCase(-1.5, true)]
+    [TestCase(-1e-12, true)]
+    [TestCase(0.0, false)]
+    [TestCase(-0.0, false)]
+    [TestCase(1.5, false)]
+    public void IsNegativeHoldsOnlyForAValueBelowZero(double value, bool expected)
+    {
+        Assert.That(new Quantity(value, UnitCatalog.Psi).IsNegative, Is.EqualTo(expected));
+    }
+
     private static IEnumerable<TestCaseData> ParseCases()
     {
         yield return new TestCaseData("1.5 bar", new Quantity(1.5, UnitCatalog.Bar));
