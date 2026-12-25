@@ -15,7 +15,7 @@ public static class ResultFormatter
     /// A transitional flow's line ends with the note " (transitional: friction factor uncertain)",
     /// because no friction model is reliable between laminar and turbulent flow.
     /// </summary>
-    public static string Format(PipeFlowResult result, IUnit pressureUnit)
+    public static string Format(PipeFlowSolution result, IUnit pressureUnit)
     {
         var drop = new Quantity(result.PressureDropPascals, UnitCatalog.Pascal).ConvertTo(pressureUnit);
         var line = $"{result.Regime} flow, v = {FormatToSignificantDigits(result.VelocityMetresPerSecond)} m/s, "
