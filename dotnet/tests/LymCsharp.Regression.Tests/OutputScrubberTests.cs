@@ -15,6 +15,7 @@ public class OutputScrubberTests
     [TestCase("failed in /machine: denied", "failed in <path>: denied")]
     [TestCase("x = 1.2732395447351628", "x = 1.273239545")]
     [TestCase("reynolds = 127323.95447351628", "reynolds = 127323.9545")]
+    [TestCase("drop is 0.123456789012345.", "drop is 0.123456789.")]
     [TestCase("dp = 1e-5", "dp = 1E-05")]
     [TestCase("delta = -0.50", "delta = -0.5")]
     [TestCase("flow = 10 l/s, unit m3/s", "flow = 10 l/s, unit m3/s")]

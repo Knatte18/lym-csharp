@@ -56,6 +56,7 @@ public sealed partial class OutputScrubber
     private static partial Regex TimestampPattern();
 
     // A number glued to a letter or a dot, such as the 3 in m3/s or a part of 1.2.3, is not a value.
-    [GeneratedRegex(@"(?<![\w.])-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?(?![\w.])")]
+    // A single dot that no letter, digit or dot follows is a full stop, so the number before it is a value.
+    [GeneratedRegex(@"(?<![\w.])-?\d+(?:\.\d+)?(?:[eE][-+]?\d+)?(?!\w|\.[\w.])")]
     private static partial Regex NumberPattern();
 }
