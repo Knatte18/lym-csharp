@@ -7,11 +7,12 @@ public sealed record Pipe(double DiameterMetres, double LengthMetres, double Rou
 {
     public double AreaSquareMetres => Math.PI * DiameterMetres * DiameterMetres / 4.0;
 
+    /// <summary>Creates a pipe from its diameter, length and wall roughness, each in any unit of length.</summary>
     public static Pipe From(Quantity diameter, Quantity length, Quantity roughness)
     {
         return new Pipe(
-            diameter.ConvertTo(UnitCatalog.Metre).Value,
-            length.ConvertTo(UnitCatalog.Metre).Value,
-            roughness.ConvertTo(UnitCatalog.Metre).Value);
+            diameter.ValueIn(UnitCatalog.Metre),
+            length.ValueIn(UnitCatalog.Metre),
+            roughness.ValueIn(UnitCatalog.Metre));
     }
 }

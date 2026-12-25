@@ -50,6 +50,11 @@ public readonly record struct Quantity(double Value, IUnit Unit)
         return new Quantity(target.FromBase(Unit.ToBase(Value)), target);
     }
 
+    /// <summary>
+    /// Returns the value of the quantity expressed in the target unit, which must measure the same dimension.
+    /// </summary>
+    public double ValueIn(IUnit target) => ConvertTo(target).Value;
+
     public override string ToString() => $"{Value:0.###} {Unit.Symbol}";
 
     /// <summary>
