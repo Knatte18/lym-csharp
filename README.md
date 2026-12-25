@@ -10,6 +10,8 @@ It exercises the C# path end to end: plans in C# glyphs, code written in C#, and
 
 The .NET solution lives in `dotnet/`, the hub's anchor, so LoomYard's anchor in a subdirectory is exercised as well.
 Build and test there with `dotnet build` and `dotnet test`; slow tests carry `[Category("Slow")]`.
+Package versions stand in `dotnet/Directory.Packages.props`, never in a project file.
+After a change to a package or a project reference, run `dotnet restore` and commit the `packages.lock.json` files it changes.
 
 ## Regression harness
 
