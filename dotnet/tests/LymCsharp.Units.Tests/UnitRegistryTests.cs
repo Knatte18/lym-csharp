@@ -28,7 +28,7 @@ public class UnitRegistryTests
 
     [TestCase(Dimension.Pressure, 4)]
     [TestCase(Dimension.Length, 4)]
-    [TestCase(Dimension.Flow, 3)]
+    [TestCase(Dimension.Flow, 4)]
     public void ListsUnitsPerDimension(Dimension dimension, int expectedCount)
     {
         Assert.That(UnitRegistry.For(dimension).Count(), Is.EqualTo(expectedCount));

@@ -43,12 +43,13 @@ public class QuantityTests
         Assert.That(result.Value, Is.EqualTo(0.254).Within(1e-12));
     }
 
-    [Test]
-    public void LitrePerMinuteToLitrePerSecond()
+    [TestCase(60.0, "l/min", 1.0)]
+    [TestCase(36.0, "m3/h", 10.0)]
+    public void FlowToLitrePerSecond(double value, string symbol, double expectedLitresPerSecond)
     {
-        var result = new Quantity(60.0, UnitCatalog.LitrePerMinute).ConvertTo(UnitCatalog.LitrePerSecond);
+        var result = new Quantity(value, UnitRegistry.Find(symbol)).ConvertTo(UnitCatalog.LitrePerSecond);
 
-        Assert.That(result.Value, Is.EqualTo(1.0).Within(1e-9));
+        Assert.That(result.Value, Is.EqualTo(expectedLitresPerSecond).Within(1e-9));
     }
 
     [Test]
