@@ -3,7 +3,7 @@ using LymCsharp.Units;
 namespace LymCsharp.Hydraulics;
 
 /// <summary>Result of a pipe flow calculation.</summary>
-public sealed record PipeFlowResult(
+public sealed record PipeFlowSolution(
     double VelocityMetresPerSecond,
     double Reynolds,
     FlowRegime Regime,
@@ -40,7 +40,7 @@ public sealed class PipeFlowCalculator(IFrictionModel friction)
         return fluid.DensityKgPerCubicMetre * velocity * pipe.DiameterMetres / fluid.ViscosityPascalSeconds;
     }
 
-    public PipeFlowResult Calculate(Pipe pipe, Fluid fluid, Quantity flow)
+    public PipeFlowSolution Calculate(Pipe pipe, Fluid fluid, Quantity flow)
     {
         var velocity = MeanVelocityMetresPerSecond(pipe, flow);
         var reynolds = Reynolds(pipe, fluid, flow);
@@ -48,7 +48,7 @@ public sealed class PipeFlowCalculator(IFrictionModel friction)
         var drop = f * (pipe.LengthMetres / pipe.DiameterMetres)
                    * fluid.DensityKgPerCubicMetre * velocity * velocity / 2.0;
 
-        return new PipeFlowResult(velocity, reynolds, Classify(reynolds), f, drop);
+        return new PipeFlowSolution(velocity, reynolds, Classify(reynolds), f, drop);
     }
 
     private static double MeanVelocityMetresPerSecond(Pipe pipe, Quantity flow)

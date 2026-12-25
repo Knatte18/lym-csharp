@@ -28,7 +28,7 @@ public class ResultFormatterTests
         double velocity, double reynolds, FlowRegime regime, double pressureDropPascals, string pressureSymbol,
         string expected)
     {
-        var result = new PipeFlowResult(velocity, reynolds, regime, 0.02, pressureDropPascals);
+        var result = new PipeFlowSolution(velocity, reynolds, regime, 0.02, pressureDropPascals);
 
         var text = ResultFormatter.Format(result, UnitRegistry.Find(pressureSymbol));
 
