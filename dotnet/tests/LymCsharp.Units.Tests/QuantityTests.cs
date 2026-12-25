@@ -10,9 +10,13 @@ public class QuantityTests
     [TestCase(0.0, 0.0)]
     public void BarToKilopascal(double bar, double expectedKpa)
     {
-        var result = new Quantity(bar, UnitCatalog.Bar).ConvertTo(UnitCatalog.Kilopascal);
+        var quantity = new Quantity(bar, UnitCatalog.Bar);
 
-        Assert.That(result.Value, Is.EqualTo(expectedKpa).Within(1e-9));
+        Assert.Multiple(() =>
+        {
+            Assert.That(quantity.ConvertTo(UnitCatalog.Kilopascal).Value, Is.EqualTo(expectedKpa).Within(1e-9));
+            Assert.That(quantity.ValueIn(UnitCatalog.Kilopascal), Is.EqualTo(expectedKpa).Within(1e-9));
+        });
     }
 
     [Test]
@@ -52,7 +56,11 @@ public class QuantityTests
     {
         var quantity = new Quantity(1.0, UnitCatalog.Bar);
 
-        Assert.Throws<InvalidOperationException>(() => quantity.ConvertTo(UnitCatalog.Metre));
+        Assert.Multiple(() =>
+        {
+            Assert.Throws<InvalidOperationException>(() => quantity.ConvertTo(UnitCatalog.Metre));
+            Assert.Throws<InvalidOperationException>(() => quantity.ValueIn(UnitCatalog.Metre));
+        });
     }
 
     [Test]
