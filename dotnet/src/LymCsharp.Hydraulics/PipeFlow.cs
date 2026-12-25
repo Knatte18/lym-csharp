@@ -12,8 +12,8 @@ public sealed record PipeFlowSolution(
 
 /// <summary>
 /// Pressure drop and regime for a fluid flowing through a pipe.
-/// Each calculator remembers the friction factor of every flow it has solved at a Reynolds number of 2300 or more,
-/// so a repeated flow skips the friction model and gets the same result.
+/// Each calculator remembers friction factors for a limited number of flows at a Reynolds number of 2300 or more,
+/// so a flow repeated while its factor is remembered skips the friction model and gets the same result.
 /// </summary>
 public sealed class PipeFlowCalculator(IFrictionModel friction)
 {

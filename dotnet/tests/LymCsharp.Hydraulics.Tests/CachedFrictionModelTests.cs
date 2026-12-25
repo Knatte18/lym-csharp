@@ -41,6 +41,18 @@ public class CachedFrictionModelTests
         });
     }
 
+    [Test]
+    public void MoreDistinctFlowsThanTheCacheHoldsStillGetTheInnerModelsFactor()
+    {
+        var model = new CachedFrictionModel(new CountingFriction());
+        var distinctFlows = Enumerable.Range(0, 5000).Select(step => 10_000.0 + step).ToArray();
+        var flows = distinctFlows.Concat(distinctFlows).ToArray();
+
+        var factors = flows.Select(reynolds => model.FrictionFactor(reynolds, 0.001)).ToArray();
+
+        Assert.That(factors, Is.EqualTo(flows.Select(reynolds => CountingFriction.Factor(reynolds, 0.001))));
+    }
+
     [TestCase(1000.0)]
     [TestCase(2299.9)]
     public void LaminarCallAlwaysReachesInnerModel(double reynolds)
