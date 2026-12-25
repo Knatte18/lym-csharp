@@ -5,7 +5,7 @@ It exercises the C# path end to end: plans in C# glyphs, code written in C#, and
 
 - `LymCsharp.Units`: unit conversion for pressure, length and flow.
 - `LymCsharp.Hydraulics`: pipe flow calculations built on the units library.
-- `LymCsharp.Reporting`: formatting of calculation results.
+- `LymCsharp.Reporting`: formatting of calculation results, and a store that keeps them in an SQLite database.
 - `LymCsharp.Regression`: a capture/compare regression harness over the other libraries.
 
 The .NET solution lives in `dotnet/`, the hub's anchor, so LoomYard's anchor in a subdirectory is exercised as well.
